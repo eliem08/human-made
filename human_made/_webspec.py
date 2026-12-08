@@ -93,6 +93,24 @@ SPEC = {
             ],
             "id": "verify",
         },
+        {
+            "prefix": ["pad"],
+            "title": "Write the browser writing pad that records a session for certify",
+            "fields": [
+                {
+                    "dest": "out",
+                    "flag": "--out",
+                    "kind": "output",
+                    "required": False,
+                    "choices": None,
+                    "default": "pad.html",
+                    "help": None,
+                    "scope": "op",
+                    "append": False,
+                }
+            ],
+            "id": "pad",
+        },
     ],
     "plans": [
         {

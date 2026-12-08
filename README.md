@@ -98,9 +98,26 @@ human-made certify examples/session.jsonl examples/essay.txt --author "Sam Lee" 
 human-made verify cert.json examples/essay.txt
 ```
 
+## Write in the browser pad
+
+```bash
+human-made pad --out pad.html        # one HTML file; open it in any browser and write
+# press "Save session": downloads session.jsonl and text.txt
+human-made certify session.jsonl text.txt --author "Your Name" > cert.json
+human-made verify cert.json text.txt
+```
+
+- **What it records:** for every edit, the time, whether it was typing, pasting or deleting, how many characters,
+  and where. Not which keys or words, so the log can travel with a certificate without revealing drafts.
+- **Offline:** the page's security policy blocks every network request. Nothing leaves the browser.
+- **Tried in a real browser:** an automation tool typing into the pad was labelled `unverified` (51,220
+  characters a minute, too regular), and the certificate verified against the saved text. A person typing has
+  not certified through the pad yet.
+- An editor extension (VS Code, Google Docs) is still on the roadmap.
+
 ## Roadmap
 
-- Editor plugins (VS Code, Google Docs, Obsidian) emitting the process log
+- Editor extensions (VS Code, Google Docs, Obsidian) emitting the same process log as the pad
 - Public-key signatures (Ed25519) and C2PA manifest embedding
 - Process replay viewer for disputes, privacy-preserving (no keystroke content stored)
 

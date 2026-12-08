@@ -32,6 +32,8 @@ def build_parser():
     v = sub.add_parser("verify")
     v.add_argument("cert")
     v.add_argument("text")
+    pd = sub.add_parser("pad", help="write the browser writing pad that records a session for certify")
+    pd.add_argument("--out", default="pad.html")
     return ap
 
 
@@ -46,6 +48,13 @@ def _run(argv=None):
             print(f"  {k:<22} {val}")
         for r in reasons:
             print(f"  - {r}")
+        return 0
+    if a.cmd == "pad":
+        from .pad import PAD_HTML
+
+        with open(a.out, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(PAD_HTML)
+        print(f"wrote {a.out}: open it in a browser, write, then Save session")
         return 0
     if a.cmd == "certify":
         print(json.dumps(certify(_events(a.session), _text(a.text), a.author), indent=2))
