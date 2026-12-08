@@ -19,6 +19,7 @@ Customers receive a release archive with the wheel and the examples. Python 3.10
 pip install human_made-0.1.0-py3-none-any.whl
 human-made score examples/session.jsonl
 human-made certify examples/session.jsonl examples/essay.txt --author "Sam Lee"
+human-made pad --out pad.html
 ```
 
 ## Web app and API
@@ -33,7 +34,7 @@ docker build -t human-made . && docker run -p 8000:8000 -e API_KEYS=sk_... -v hu
 
 Every API call needs `Authorization: Bearer <key>` once any key exists; a server on a public address refuses to start without one. Calls are rate-limited per key (60/min, `--rate`) and metered: `human-made-web usage` prints calls per key for billing.
 
-Endpoints: `POST /api/score`, `POST /api/certify`, `POST /api/verify`, plus `GET /healthz` and `GET /api/spec` (machine-readable field list).
+Endpoints: `POST /api/score`, `POST /api/certify`, `POST /api/verify`, `POST /api/pad`, plus `GET /healthz` and `GET /api/spec` (machine-readable field list).
 Files are sent as `{"name": ..., "content": ...}`, folders as `{"files": [...]}` or a base64 zip.
 
 ## Deploy and sell
