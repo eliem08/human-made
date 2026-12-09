@@ -116,9 +116,24 @@ human-made verify cert.json text.txt
   not certified through the pad yet.
 - An editor extension (VS Code, Google Docs) is still on the roadmap.
 
+## Write in VS Code
+
+`editor/vscode/` is a VS Code extension that records how each Markdown or plain-text file is written:
+
+- **How it records:** while you write, the status bar shows what has been typed and pasted. The command
+  "human-made: Save writing session" saves `<file>.session.jsonl` beside the file; certify it with
+  `human-made certify notes.md.session.jsonl notes.md --author "Your Name"`.
+- **Counts and positions only,** the same log as the browser pad; the text itself is never recorded.
+  Undo and redo count as edits but not as typing. A single insertion of 20 or more characters counts as a paste,
+  because VS Code does not say whether text was typed or pasted.
+- **Tested:** the recorder's own Node tests, plus a test that feeds it human-paced typing and a paste through the
+  real Python tool. The typing certifies as human-made and the paste does not.
+- **Not yet tested inside VS Code or published to the Marketplace.** To try it, open the `editor/vscode` folder
+  in VS Code and press F5.
+
 ## Roadmap
 
-- Editor extensions (VS Code, Google Docs, Obsidian) emitting the same process log as the pad
+- Google Docs and Obsidian extensions emitting the same process log as the pad and VS Code
 - Public-key signatures (Ed25519) and C2PA manifest embedding
 - Process replay viewer for disputes, privacy-preserving (no keystroke content stored)
 

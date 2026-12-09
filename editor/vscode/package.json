@@ -1,0 +1,19 @@
+{
+  "name": "human-made",
+  "displayName": "human-made",
+  "description": "Record how a Markdown or text file is written (counts and timing, never the text) and save a session for a signed human-made certificate.",
+  "version": "0.1.0",
+  "publisher": "eliem08",
+  "license": "SEE LICENSE IN ../../LICENSE",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:markdown", "onLanguage:plaintext"],
+  "contributes": {
+    "commands": [
+      { "command": "humanMade.saveSession", "title": "human-made: Save writing session" },
+      { "command": "humanMade.resetSession", "title": "human-made: Start the session over" }
+    ]
+  },
+  "scripts": { "test": "node --test" }
+}
